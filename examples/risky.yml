@@ -1,0 +1,38 @@
+# Made-up example with several problems, for trying the tool.
+services:
+  portainer:
+    image: portainer/portainer-ce
+    ports:
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: hunter2
+    ports:
+      - "5432:5432"
+
+  vpn:
+    image: example/wireguard:1.0.2
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    network_mode: host
+    volumes:
+      - /lib/modules:/lib/modules:ro
+
+  monitor:
+    image: example/agent:latest
+    privileged: true
+    pid: host
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - /:/host:ro
+
+volumes:
+  portainer_data:
