@@ -1,5 +1,7 @@
 # composeaudit
 
+[![tests](https://github.com/subnetsmith/composeaudit/actions/workflows/ci.yml/badge.svg)](https://github.com/subnetsmith/composeaudit/actions/workflows/ci.yml)
+
 Reads a docker-compose file and lists the settings that weaken container isolation.
 
 ## Install
