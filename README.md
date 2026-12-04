@@ -7,7 +7,7 @@ Reads a docker-compose file and lists the settings that weaken container isolati
 ## Install
 
 ```
-pipx install git+https://github.com/subnetsmith/composeaudit
+pipx install composeaudit
 ```
 
 ## Use
