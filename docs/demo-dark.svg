@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="821" height="836" viewBox="0 0 821 836" role="img" aria-label="user@lab: ~/composeaudit">
+<defs><clipPath id="win"><rect width="821" height="836" rx="9"/></clipPath></defs>
+<g clip-path="url(#win)">
+<rect width="821" height="836" fill="#300a24"/>
+<rect width="821" height="36" fill="#2c2c2c"/><line x1="0" y1="36.5" x2="821" y2="36.5" stroke="#1e1e1e"/>
+<text x="410.5" y="23" text-anchor="middle" fill="#dedede" font-family="Ubuntu, Cantarell, 'Segoe UI', sans-serif" font-size="13" font-weight="700">user@lab: ~/composeaudit</text>
+<circle cx="743" cy="18" r="9" fill="#4a4a4a"/><line x1="739" y1="18" x2="747" y2="18" stroke="#dedede" stroke-width="1.4"/><circle cx="771" cy="18" r="9" fill="#4a4a4a"/><rect x="767" y="14" width="8" height="8" fill="none" stroke="#dedede" stroke-width="1.3"/><circle cx="799" cy="18" r="9" fill="#e95420"/><path d="M795.5 14.5 L802.5 21.5 M802.5 14.5 L795.5 21.5" stroke="#ffffff" stroke-width="1.5"/>
+<g font-family="'Ubuntu Mono', 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, Consolas, monospace" font-size="13">
+<text x="22" y="72" xml:space="preserve"><tspan fill="#8ae234" font-weight="700">user@lab</tspan><tspan fill="#eeeeec">:</tspan><tspan fill="#729fcf" font-weight="700">~/composeaudit</tspan><tspan fill="#eeeeec">$ composeaudit examples/risky.yml</tspan></text>
+<text x="22" y="91" xml:space="preserve"><tspan fill="#eeeeec">Read examples/risky.yml</tspan></text>
+<text x="22" y="110" xml:space="preserve"><tspan fill="#ef2929" font-weight="700">HIGH</tspan><tspan fill="#eeeeec">   monitor      privileged           privileged: true gives the container every capability and</tspan></text>
+<text x="22" y="129" xml:space="preserve"><tspan fill="#eeeeec">       all host devices</tspan></text>
+<text x="22" y="148" xml:space="preserve"><tspan fill="#eeeeec">       fix: delete 'privileged: true'; add only the cap_add or devices entries the service's docs</tspan></text>
+<text x="22" y="167" xml:space="preserve"><tspan fill="#eeeeec">    ask for</tspan></text>
+<text x="22" y="186" xml:space="preserve"><tspan fill="#ef2929" font-weight="700">HIGH</tspan><tspan fill="#eeeeec">   monitor      security-opt         security_opt apparmor:unconfined turns off a kernel safety</tspan></text>
+<text x="22" y="205" xml:space="preserve"><tspan fill="#eeeeec">       filter</tspan></text>
+<text x="22" y="224" xml:space="preserve"><tspan fill="#eeeeec">       fix: remove 'apparmor:unconfined' from security_opt</tspan></text>
+<text x="22" y="243" xml:space="preserve"><tspan fill="#ef2929" font-weight="700">HIGH</tspan><tspan fill="#eeeeec">   portainer    docker-socket        mounts /var/run/docker.sock: the container can control</tspan></text>
+<text x="22" y="262" xml:space="preserve"><tspan fill="#eeeeec">       Docker and so the host</tspan></text>
+<text x="22" y="281" xml:space="preserve"><tspan fill="#eeeeec">       fix: remove the mount, or give it a socket proxy that allows only the API calls it needs</tspan></text>
+<text x="22" y="300" xml:space="preserve"><tspan fill="#ef2929" font-weight="700">HIGH</tspan><tspan fill="#eeeeec">   vpn          cap-add              cap_add: SYS_MODULE</tspan></text>
+<text x="22" y="319" xml:space="preserve"><tspan fill="#eeeeec">       fix: remove SYS_MODULE from cap_add unless the service's docs say it needs it</tspan></text>
+<text x="22" y="338" xml:space="preserve"><tspan fill="#fce94f" font-weight="700">MEDIUM</tspan><tspan fill="#eeeeec"> db           database-port        port 5432:5432 puts PostgreSQL on every interface</tspan></text>
+<text x="22" y="357" xml:space="preserve"><tspan fill="#eeeeec">       fix: write "127.0.0.1:5432:5432" instead; other containers reach it over the compose network</tspan></text>
+<text x="22" y="376" xml:space="preserve"><tspan fill="#eeeeec">    without it</tspan></text>
+<text x="22" y="395" xml:space="preserve"><tspan fill="#fce94f" font-weight="700">MEDIUM</tspan><tspan fill="#eeeeec"> db           env-secret           environment POSTGRES_PASSWORD holds a literal value</tspan></text>
+<text x="22" y="414" xml:space="preserve"><tspan fill="#eeeeec">       fix: write POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} here and put POSTGRES_PASSWORD=&lt;value&gt; in</tspan></text>
+<text x="22" y="433" xml:space="preserve"><tspan fill="#eeeeec">    a .env file next to it (chmod 600)</tspan></text>
+<text x="22" y="452" xml:space="preserve"><tspan fill="#fce94f" font-weight="700">MEDIUM</tspan><tspan fill="#eeeeec"> monitor      host-path            mounts host path / read-only</tspan></text>
+<text x="22" y="471" xml:space="preserve"><tspan fill="#eeeeec">       fix: mount only the folder it needs inside /, with ':ro' on the end</tspan></text>
+<text x="22" y="490" xml:space="preserve"><tspan fill="#fce94f" font-weight="700">MEDIUM</tspan><tspan fill="#eeeeec"> monitor      host-pid             pid: host shares the host's pid namespace</tspan></text>
+<text x="22" y="509" xml:space="preserve"><tspan fill="#eeeeec">       fix: delete 'pid: host' unless the service really needs to see the host</tspan></text>
+<text x="22" y="528" xml:space="preserve"><tspan fill="#fce94f" font-weight="700">MEDIUM</tspan><tspan fill="#eeeeec"> vpn          cap-add              cap_add: NET_ADMIN</tspan></text>
+<text x="22" y="547" xml:space="preserve"><tspan fill="#eeeeec">       fix: remove NET_ADMIN from cap_add unless the service's docs say it needs it</tspan></text>
+<text x="22" y="566" xml:space="preserve"><tspan fill="#fce94f" font-weight="700">MEDIUM</tspan><tspan fill="#eeeeec"> vpn          host-network         network_mode: host shares the host's network stack; every</tspan></text>
+<text x="22" y="585" xml:space="preserve"><tspan fill="#eeeeec">       port it opens is on the network</tspan></text>
+<text x="22" y="604" xml:space="preserve"><tspan fill="#eeeeec">       fix: delete 'network_mode: host' and list the ports it needs under 'ports:'</tspan></text>
+<text x="22" y="623" xml:space="preserve"><tspan fill="#729fcf" font-weight="700">LOW</tspan><tspan fill="#eeeeec">    monitor      image-unpinned       image example/agent:latest has no fixed tag, so a pull can</tspan></text>
+<text x="22" y="642" xml:space="preserve"><tspan fill="#eeeeec">       change what runs</tspan></text>
+<text x="22" y="661" xml:space="preserve"><tspan fill="#eeeeec">       fix: pin a version: image: example/agent:&lt;version&gt;</tspan></text>
+<text x="22" y="680" xml:space="preserve"><tspan fill="#729fcf" font-weight="700">LOW</tspan><tspan fill="#eeeeec">    portainer    image-unpinned       image portainer/portainer-ce has no fixed tag, so a pull</tspan></text>
+<text x="22" y="699" xml:space="preserve"><tspan fill="#eeeeec">       can change what runs</tspan></text>
+<text x="22" y="718" xml:space="preserve"><tspan fill="#eeeeec">       fix: pin a version: image: portainer/portainer-ce:&lt;version&gt;</tspan></text>
+<text x="22" y="737" xml:space="preserve"><tspan fill="#729fcf" font-weight="700">LOW</tspan><tspan fill="#eeeeec">    portainer    port-all-interfaces  port 9443:9443 listens on every interface and ufw does not</tspan></text>
+<text x="22" y="756" xml:space="preserve"><tspan fill="#eeeeec">       block it</tspan></text>
+<text x="22" y="775" xml:space="preserve"><tspan fill="#eeeeec">       fix: if only this machine needs it, write "127.0.0.1:9443:9443" instead</tspan></text>
+<text x="22" y="794" xml:space="preserve"></text>
+<text x="22" y="813" xml:space="preserve"><tspan fill="#eeeeec">4 high, 6 medium, 3 low</tspan></text>
+</g>
+</g>
+<rect x="0.5" y="0.5" width="820" height="835" rx="9" fill="none" stroke="#1a0614"/>
+</svg>
